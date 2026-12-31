@@ -84,7 +84,8 @@
     "__APP_ENV__": "readonly",
     "__CLOUDFLARE_ENV__": "readonly",
     "__LOCAL_BINDINGS__": "readonly",
-    "__DEV_SERVER__": "readonly"
+    "__DEV_SERVER__": "readonly",
+    "WebSocketPair": "readonly"
   },
   "settings": {}
 }
