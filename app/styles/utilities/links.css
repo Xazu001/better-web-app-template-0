@@ -8,12 +8,36 @@
   @apply text-on-surface-variant duration-medium-2 ease-ui transition-colors;
 }
 
+@utility uix-link-muted-primary {
+  @media (hover: hover) {
+    &:hover {
+      @apply text-primary;
+    }
+  }
+
+  @apply text-on-surface-variant duration-medium-2 ease-ui transition-colors;
+}
+
+@utility uix-link-on-surface-primary {
+  @media (hover: hover) {
+    &:hover {
+      @apply text-primary;
+    }
+  }
+
+  @apply text-on-surface duration-medium-2 ease-ui transition-colors;
+}
+
 @utility uix-link-muted-primary-underline {
   @apply underline text-primary duration-medium-2 ease-ui transition-colors;
 }
 
 @utility uix-link-primary {
-  &:focus {
+  &:focus:not(:focus-visible) {
+    @apply outline-none;
+  }
+
+  &:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary rounded-sm;
   }
 
