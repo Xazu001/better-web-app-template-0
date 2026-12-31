@@ -264,6 +264,10 @@ Above `1920px` fluid typography freezes to fixed values, and the root `font-size
 
 ### Line height (`@theme` → `leading-*`)
 
+**Step rule (CRITICAL):** tokens (`--leading-*`) use the 0.025 grid; **custom/arbitrary values (`leading-[…]`) use a 0.05 step only** (`1.1`, `1.4` OK; `1.425`, `1.12` NO).
+**Unit:** line height is a **unitless multiplier** (e.g. `1.25`, not `1.25rem`/`20px`/`125%`).
+**Floor:** never below `1` — the tightest allowed value is `leading-none` (`1`).
+
 | Var / Utility                                     | Value   |
 | ------------------------------------------------- | ------- |
 | `--leading-none` / `leading-none`                 | `1`     |
@@ -273,7 +277,12 @@ Above `1920px` fluid typography freezes to fixed values, and the root `font-size
 | `--leading-relaxed-more` / `leading-relaxed-more` | `1.75`  |
 | `--leading-loose` / `leading-loose`               | `2`     |
 
+Tokens are the default, but **not mandatory** — an arbitrary value is fine when the design needs it, as long as it sits on the **0.05 step**. Prefer a token when an existing one matches.
+
 ### Letter spacing (`@theme` → `tracking-*`)
+
+**Step rule (CRITICAL):** tokens (`--tracking-*`) use the 0.025 grid; **custom/arbitrary values (`tracking-[…]`) use a 0.05 step only** (`0.15em`, `0.2em` OK; `0.16em`, `0.125em` NO).
+**Unit:** letter spacing is **`em`** (relative to font size), e.g. `0.05em` — never `rem`/`px`.
 
 | Var / Utility                         | Value     |
 | ------------------------------------- | --------- |

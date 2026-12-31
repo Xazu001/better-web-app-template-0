@@ -92,6 +92,7 @@ Details + OK/FORBIDDEN examples → `aliases.md`.
 - **`@layer base`** contains **ONLY** typography — layout padding explicitly (`px-site`, `pt-*`, `min-h-dvh`).
 - **Property order:** positioning → display/layout → **size** → spacing → typography → color → shape → effects → animation → interaction → custom utility. → `styling.md` § "Property order"
 - **No-duplicate-styles:** don't repeat in `className`/`@apply` what already comes from `@layer base`, `@apply` in `.css`, base BEM class, Tailwind built-in, `@theme`, state layer/uix-ripple, CSS inheritance. → `styling.md` § "No-duplicate-styles"
+- **`leading` / `tracking`:** tokens use the 0.025 grid, **custom/arbitrary values only on a 0.05 step**; tokens preferred but not mandatory (`leading-[…]`/`tracking-[…]` OK when no token fits); `leading` unitless (floor `1`), `tracking` in `em`. → `tokens.md` § "Line height / Letter spacing"
 - **color-mix:** percentages multiples of 5; omit `in srgb` (default); keep `in oklch`. → `styling.md` § "color-mix rules"
 - **Spacing:** `gap` > `padding` > `margin`. Never `mb-*` on each child of a list instead of `gap` on the parent. Padding/margin NEVER vary by breakpoint — no `desktop:p-*`/`tablet:py-*`/`phone:m-*` etc., one fixed value (responsive spacing only on explicit request). → `styling.md` § "Spacing"
 - **State layer:** `<span>` child with `bg-current`, `opacity-[0.1]` (hover/focus/active), `rounded-[inherit]`, `pointer-events-none`. NOT `hover:bg-*`, NOT `::after`, NOT `bg-on-surface`. → `md3-design.md` § "State layers"
