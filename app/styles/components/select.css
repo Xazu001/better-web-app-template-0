@@ -107,6 +107,11 @@
 
   /* Trigger — states */
 
+  .ui-select__trigger:focus-visible,
+  .play-select__trigger:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
   .ui-select[data-state="open"] .ui-select__trigger,
   .play-select[data-state="open"] .play-select__trigger {
     border-color: var(--select-border-open);

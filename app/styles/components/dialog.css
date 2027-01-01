@@ -64,8 +64,8 @@
       no-scrollbar;
   }
 
-  /* When built-in close button is present, add top/right clearance so it
-     never overlaps content (close is 1.75rem at top-1 right-1 → needs 2rem). */
+  /* When built-in close button is present, add top clearance so it
+     never overlaps content (close is w-6 at top-4 right-4 → needs pt-12). */
 
   .ui-dialog__content--with-close,
   .play-dialog__content--with-close {
@@ -86,9 +86,8 @@
       duration-medium-2 ease-ui transition-colors;
   }
 
-  /* Icon inside close button — override the Icon.X sm size (2.25rem) so it
-     fits inside the 1.75rem square without expanding it (breaks aspect-square
-     + rounded-full background). */
+  /* Icon inside close button — fit inside the w-6 square without
+     expanding it (keeps aspect-square + rounded-full shape). */
 
   .ui-dialog__close svg,
   .play-dialog__close svg {

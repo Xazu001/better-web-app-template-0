@@ -32,8 +32,13 @@
       select-none
       duration-medium-2
       ease-ui
-      transition-all
+      transition-[background-color,border-color,color,opacity,transform]
       isolate;
+  }
+
+  .ui-btn:focus-visible,
+  .play-btn:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
   }
 
   /* Sizes */
@@ -72,25 +77,14 @@
 
   .ui-btn__ripple,
   .play-btn__ripple {
-    @apply absolute
-      inset-0
-      z-below
-      overflow-hidden
-      rounded-[inherit]
-      pointer-events-none;
+    @apply ui-ripple-surface;
   }
 
   /* State layer */
 
   .ui-btn__state-layer,
   .play-btn__state-layer {
-    @apply absolute
-      inset-0
-      bg-current
-      rounded-[inherit]
-      opacity-0
-      pointer-events-none
-      transition-opacity;
+    @apply ui-state-layer;
   }
 
   .ui-btn:focus-visible .ui-btn__state-layer,

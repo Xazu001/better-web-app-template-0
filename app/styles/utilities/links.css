@@ -43,7 +43,7 @@
 
   @media (hover: hover) {
     &:hover {
-      @apply underline text-tone-primary/112;
+      @apply underline text-tone-primary/115;
     }
   }
 
@@ -53,7 +53,7 @@
 @utility uix-nav-link {
   @media (hover: hover) {
     &:hover {
-      background: color-mix(var(--color-surface) 75%, transparent);
+      background: color-mix(in oklch, var(--color-surface) 75%, transparent);
 
       @apply text-on-surface;
     }
