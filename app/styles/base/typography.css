@@ -5,38 +5,30 @@
 
   h1,
   .h1 {
-    @apply font-header font-semibold text-5xl;
+    @apply font-header font-semibold leading-[1.1] text-5xl;
   }
 
   h2,
   .h2 {
-    @apply font-header font-semibold text-4xl;
+    @apply font-header font-semibold leading-[1.1] text-4xl;
   }
 
   h3,
   .h3 {
-    @apply font-header font-semibold text-3xl;
+    @apply font-header font-semibold leading-[1.2] text-3xl;
   }
 
   h4,
   .h4 {
-    @apply font-header font-semibold text-2xl;
+    @apply font-header font-semibold leading-[1.2] text-2xl;
   }
 
   h5,
   .h5 {
-    @apply font-header font-semibold text-xl;
+    @apply font-header font-semibold leading-snug text-xl;
   }
 
   .h0 {
-    @apply font-header font-semibold text-0;
-  }
-
-  span {
-    @apply text-md;
-  }
-
-  strong {
-    @apply font-regular;
+    @apply font-header font-semibold leading-none text-0;
   }
 }

@@ -54,7 +54,7 @@
   --color-on-primary-container: oklch(90% 0.05 262deg);
 
   /* Ghost — white background + dark text (like on-primary). For high-contrast CTA on dark surface. */
-  --color-ghost: oklch(100% 0 0deg);
+  --color-ghost: oklch(100% 0 none);
   --color-on-ghost: var(--color-on-primary);
 
   /* Outline / border */
@@ -62,8 +62,8 @@
   --color-outline-variant: oklch(35% 0.02 264deg);
 
   /* States (ex-destructive / ghost) */
-  --color-error: oklch(60% 0.2 20deg);
-  --color-on-error: oklch(95% 0.005 264deg);
+  --color-error: oklch(65% 0.2 20deg);
+  --color-on-error: oklch(14% 0.02 20deg);
   --color-error-container: color-mix(in oklch, var(--color-error) 30%, var(--color-surface));
   --color-on-error-container: oklch(95% 0.005 264deg);
   --color-success: oklch(70% 0.15 160deg);
@@ -71,7 +71,7 @@
   --color-success-container: color-mix(in oklch, var(--color-success) 30%, var(--color-surface));
   --color-on-success-container: oklch(85% 0.13 160deg);
   --color-info: oklch(65% 0.12 262deg);
-  --color-on-info: oklch(95% 0.005 264deg);
+  --color-on-info: oklch(15% 0.02 262deg);
   --color-info-container: color-mix(in oklch, var(--color-info) 30%, var(--color-surface));
   --color-on-info-container: oklch(95% 0.005 264deg);
   --color-warning: oklch(75% 0.15 70deg);
@@ -93,7 +93,7 @@
   --color-tertiary: oklch(78% 0.14 300deg);
   --color-on-tertiary: oklch(18% 0.01 300deg);
   --color-tertiary-container: color-mix(in oklch, var(--color-tertiary) 30%, var(--color-surface));
-  --color-on-tertiary-container: oklch(18% 0.01 300deg);
+  --color-on-tertiary-container: oklch(90% 0.05 300deg);
 
   /* Scrim (dialog/menu overlay) */
   --color-scrim: oklch(0% 0 0deg / 60%);
@@ -111,7 +111,7 @@
 :root {
   /* Fluid typography — base font-size + fluid-text-* (clamp) */
   --f-font-size: clamp(calc(18rem / 10.5), 15.5vw / 7.68, calc(32rem / 16));
-  --fluid-text-sm: clamp(1.75rem, 1.75vw, 1.75rem);
+  --fluid-text-sm: 1.75rem;
   --fluid-text-md: clamp(1.75rem, 2vw, 2rem);
   --fluid-text-lg: clamp(2rem, 2.5vw, 2.5rem);
   --fluid-text-xl: clamp(2.5rem, 3vw, 3rem);
