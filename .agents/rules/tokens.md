@@ -64,14 +64,14 @@
 | `--color-tertiary`               | `bg-tertiary`                 | `oklch(78% 0.14 300deg)`                                                | Tonal tertiary role.           |
 | `--color-on-tertiary`            | `text-on-tertiary`            | `oklch(18% 0.01 300deg)`                                                | Text on `tertiary`.            |
 | `--color-tertiary-container`     | `bg-tertiary-container`       | `color-mix(in oklch, var(--color-tertiary) 30%, var(--color-surface))`  | Tertiary container.            |
-| `--color-on-tertiary-container`  | `text-on-tertiary-container`  | `oklch(18% 0.01 300deg)`                                                | Text on `tertiary-container`.  |
+| `--color-on-tertiary-container`  | `text-on-tertiary-container`  | `oklch(90% 0.05 300deg)`                                                | Text on `tertiary-container`.  |
 
 ### Error / Success / Warning / Info + containers
 
 | Token                          | Tailwind utility            | Value                                                                 | Usage                        |
 | ------------------------------ | --------------------------- | --------------------------------------------------------------------- | ---------------------------- |
-| `--color-error`                | `bg-error`                  | `oklch(60% 0.2 20deg)`                                                | Error / destructive state.   |
-| `--color-on-error`             | `text-on-error`             | `oklch(95% 0.005 264deg)`                                             | Text on `error`.             |
+| `--color-error`                | `bg-error`                  | `oklch(65% 0.2 20deg)`                                                | Error / destructive state.   |
+| `--color-on-error`             | `text-on-error`             | `oklch(14% 0.02 20deg)`                                               | Text on `error`.             |
 | `--color-error-container`      | `bg-error-container`        | `color-mix(in oklch, var(--color-error) 30%, var(--color-surface))`   | Error container.             |
 | `--color-on-error-container`   | `text-on-error-container`   | `oklch(95% 0.005 264deg)`                                             | Text on `error-container`.   |
 | `--color-success`              | `bg-success`                | `oklch(70% 0.15 160deg)`                                              | Success state.               |
@@ -79,7 +79,7 @@
 | `--color-success-container`    | `bg-success-container`      | `color-mix(in oklch, var(--color-success) 30%, var(--color-surface))` | Success container.           |
 | `--color-on-success-container` | `text-on-success-container` | `oklch(85% 0.13 160deg)`                                              | Text on `success-container`. |
 | `--color-info`                 | `bg-info`                   | `oklch(65% 0.12 262deg)`                                              | Information state.           |
-| `--color-on-info`              | `text-on-info`              | `oklch(95% 0.005 264deg)`                                             | Text on `info`.              |
+| `--color-on-info`              | `text-on-info`              | `oklch(15% 0.02 262deg)`                                              | Text on `info`.              |
 | `--color-info-container`       | `bg-info-container`         | `color-mix(in oklch, var(--color-info) 30%, var(--color-surface))`    | Info container.              |
 | `--color-on-info-container`    | `text-on-info-container`    | `oklch(95% 0.005 264deg)`                                             | Text on `info-container`.    |
 | `--color-warning`              | `bg-warning`                | `oklch(75% 0.15 70deg)`                                               | Warning state.               |
@@ -95,7 +95,7 @@
 | `--color-outline-variant`    | `border-outline-variant`  | `oklch(35% 0.02 264deg)`  | Subtler outline.                        |
 | `--color-inverse-surface`    | `bg-inverse-surface`      | `oklch(95% 0.005 264deg)` | Inverse (light surface on dark).        |
 | `--color-on-inverse-surface` | `text-on-inverse-surface` | `oklch(18% 0.019 264deg)` | Text on `inverse-surface`.              |
-| `--color-ghost`              | `bg-ghost`                | `oklch(100% 0 0deg)`      | White background for high-contrast CTA. |
+| `--color-ghost`              | `bg-ghost`                | `oklch(100% 0 none)`      | White background for high-contrast CTA. |
 | `--color-on-ghost`           | `text-on-ghost`           | `var(--color-on-primary)` | Text on `ghost`.                        |
 | `--color-scrim`              | `bg-scrim`                | `oklch(0% 0 0deg / 60%)`  | Dimming behind dialog/menu.             |
 
@@ -152,7 +152,7 @@ Set dynamically on `document.body` by `getKitColorVars()` in `app/lib/hooks/use-
 | Var                | Value                                                        | ≈ px (at 7–8px root) | Notes                                                                                                |
 | ------------------ | ------------------------------------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------------- |
 | `--f-font-size`    | `clamp(calc(18rem / 10.5), 15.5vw / 7.68, calc(32rem / 16))` | `~6.86–8px` root     | Base `font-size` for `rem`. In `:root` `font-size` is computed as `calc(var(--f-font-size) * 0.25)`. |
-| `--fluid-text-sm`  | `clamp(1.75rem, 1.75vw, 1.75rem)`                            | `12–14px`            | Min = max (`1.75rem`). Smallest allowed UI text (`text-xs` / `text-base` are disabled).              |
+| `--fluid-text-sm`  | `1.75rem`                                                    | `12–14px`            | Fixed `1.75rem`. Smallest allowed UI text (`text-xs` / `text-base` are disabled).                    |
 | `--fluid-text-md`  | `clamp(1.75rem, 2vw, 2rem)`                                  | `12–16px`            | Default body size.                                                                                   |
 | `--fluid-text-lg`  | `clamp(2rem, 2.5vw, 2.5rem)`                                 | `14–20px`            | —                                                                                                    |
 | `--fluid-text-xl`  | `clamp(2.5rem, 3vw, 3rem)`                                   | `17–24px`            | —                                                                                                    |
@@ -192,13 +192,12 @@ Set dynamically on `document.body` by `getKitColorVars()` in `app/lib/hooks/use-
 | Selector     | `@apply`                                                                    |
 | ------------ | --------------------------------------------------------------------------- |
 | `body`       | `bg-surface font-body font-regular leading-regular text-md text-on-surface` |
-| `h1` / `.h1` | `font-header font-semibold text-5xl`                                        |
-| `h2` / `.h2` | `font-header font-semibold text-4xl`                                        |
-| `h3` / `.h3` | `font-header font-semibold text-3xl`                                        |
-| `h4` / `.h4` | `font-header font-semibold text-2xl`                                        |
-| `h5` / `.h5` | `font-header font-semibold text-xl`                                         |
-| `.h0`        | `font-header font-semibold text-0`                                          |
-| `strong`     | `font-regular`                                                              |
+| `h1` / `.h1` | `font-header font-semibold leading-[1.1] text-5xl`                          |
+| `h2` / `.h2` | `font-header font-semibold leading-[1.1] text-4xl`                          |
+| `h3` / `.h3` | `font-header font-semibold leading-[1.2] text-3xl`                          |
+| `h4` / `.h4` | `font-header font-semibold leading-[1.2] text-2xl`                          |
+| `h5` / `.h5` | `font-header font-semibold leading-snug text-xl`                            |
+| `.h0`        | `font-header font-semibold leading-none text-0`                             |
 
 ### `@media (--bp-huge)` freeze
 
