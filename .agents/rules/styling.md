@@ -27,6 +27,38 @@
   - UI/custom BEM (`ui-btn`, `pad`, `nav`) + inline → **NO** (they ALWAYS `@apply` in `.css`; exception: `@utility` like `cont`/`px-site`). Pages components are inline Tailwind — BEM only when a `.css` exists.
 - **Semantic signal in `className`:** `__` in the name → component OR route BEM (`@apply` in `.css`, reusable). Utility chain → route element (inline — default).
 
+## Fluid `rem` scale & sizing math (CRITICAL)
+
+> **NEVER assume `1rem = 16px`.** `:root` `font-size` is fluid **`1rem ≈ 6.86–8px`** (frozen at `8px` above `1920px` / `--bp-huge`) — roughly **HALF** of standard 16px. Writing standard 16px-based `rem` values (`font-size: 0.75rem`, `width: 5rem`, `border-radius: 0.5rem`, `max-height: 20rem`) produces microscopic 5px text, 35px nav rails, and 140px popovers.
+
+### Quick conversion table (at ~7–8px root)
+
+| Target rendered px | Raw CSS `rem` (≈2× standard) | Calibrated Tailwind utility / token                                                                |
+| ------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| `~5–6px`           | `0.75rem`                    | `p-1` / `gap-1` (`--spacing: 0.75rem`)                                                             |
+| `~11–12px`         | `1.5rem`                     | `p-2` / `gap-2` (`1.5rem`), sm inline icon (`1.5rem`) — **hard floor for `font-size`**             |
+| `~12–14px`         | `1.75rem`                    | `text-sm` (`1.75rem`) — smallest UI label/caption; md inline icon (`1.75rem`)                      |
+| `~12–16px`         | `1.75–2rem`                  | `text-md` (`1.75–2rem`) — default body copy; `rounded-sm` (`2rem`)                                 |
+| `~15–20px`         | `2.25–2.5rem`                | `p-3` / `gap-3` (`2.25rem`), `text-lg` (`2–2.5rem`), `rounded-md` (`2.5rem`), `<Icon size="sm" />` |
+| `~21–24px`         | `3rem`                       | `p-4` / `gap-4` (`3rem`), `text-xl` (`2.5–3rem`), `rounded-lg` (`3rem`), `<Icon size="md" />`      |
+| `~24–32px`         | `3.5–4rem`                   | `h-chip-sm` (`3.5rem`), `h-btn-sm` / `h-icon-btn-sm` (`4rem`), `rounded-xl` (`4rem`), `text-2xl`   |
+| `~38–44px`         | `5.5rem`                     | `h-btn-md` / `h-text-field-md` / `h-top-app-bar-sm` (`5.5rem`)                                     |
+| `~55–64px`         | `8rem`                       | `h-top-app-bar-md` (`8rem`)                                                                        |
+| `~62–72px`         | `9rem`                       | `h-nav-bar` (`9rem`)                                                                               |
+| `~240–320px`       | `30–40rem`                   | `w-unit-xl` (`40rem`), sidebars (`32–40rem`), select popover `max-h-[36rem]`                       |
+| `~512–640px`       | `64–80rem`                   | `max-w-unit-4xl` (`64rem`) .. `max-w-unit-6xl` (`80rem`)                                           |
+
+### Hard sizing invariants
+
+1. **Prefer calibrated Tailwind utilities & tokens** (`p-*`, `gap-*`, `text-sm`..`text-5xl`/`text-0`, `rounded-xs`..`rounded-2xl`, `h-{comp}-*`, `max-w-unit-*`) over raw `rem` in CSS. `--spacing: 0.75rem` is already calibrated for the ~7–8px root (`1` ≈ 6px, `2` ≈ 12px, `3` ≈ 18px, `4` ≈ 24px, `6` ≈ 36px, `8` ≈ 48px).
+2. **When raw `rem` is required in CSS:** multiply standard 16px-based `rem` by **2×** (or divide target px by `7.5–8`).
+3. **Typography floor:** never set `font-size` below `1.5rem` (~10.5–12px). Use `text-md` for body, `text-sm` for labels/captions. Default Tailwind `text-xs` (`0.75rem` ≈ 5px), `text-base` (`1rem` ≈ 7px), and `text-6xl`..`text-9xl` are **disabled** (`--text-*: initial;` in `theme.css`).
+4. **Shape tokens only:** never write raw `border-radius: 0.5rem` (~3.5px) or `0.75rem` (~5px) expecting card/button rounding — use `rounded-xs` (`1rem`) through `rounded-2xl` (`6rem`) or `rounded-full`.
+5. **Adjacent bar & control height parity:**
+   - Adjacent horizontal headers with bottom borders (e.g., TopAppBar + sidebar/drawer header) MUST share an **exact** `height` token (e.g. `height: var(--height-top-app-bar-md)` + `flex-shrink: 0`) — never `min-height` on one and padding on the other (causes stepped border seams).
+   - Sibling interactive controls in the same toolbar row (buttons, select triggers, status pills, toggles) MUST share the same height token (e.g. all `h-btn-sm` / `var(--height-btn-sm)`).
+6. **Use MD3 components over raw HTML controls:** prefer `<Button>`, `<Checkbox>`, `<Switch>`, `<Select>`, `<TextField>`, `<Chip>` instead of raw `<button>`/`<input>`/`<select>` so heights, borders, state layers, and ripples stay consistent.
+
 ## Core rules
 
 - **Tailwind v4** — `@theme` + `@theme inline` + `@utility` in CSS, **not** `tailwind.config.js`. Entry CSS `app/styles/main.css` imports `tailwindcss`, then `app/styles/theme.css` (`@theme` config + color palette + `:root` + `@custom-media`); `@theme` glass variants + `*-tone-*` utilities in `app/styles/utilities/colors.css`, light-mode `html.light` overrides at the end of `app/styles/theme.css`; component geometry + overlay `@utility` in `app/styles/utilities/ui.css`, `@theme` design tokens in `app/styles/utilities/tokens.css`, `@layer components` + cross-route keyframes in `app/styles/utilities/animations.css`, …); global overrides (`pointer:coarse`) in `app/styles/base/overrides.css`; `@layer base` typography in `app/styles/base/typography.css`.
@@ -147,6 +179,8 @@ The declaration is also repeated in `app/root.tsx` as an inline `<style>` render
 
 - `reset` (box-sizing, margin reset) → `base` (typography, NO layout) → `components` (`ui-*`, `ripple__wave`) → `custom` (`nav`, `beams-background`, page-specific blocks) → `routes` (RARE, e.g. `plans-page`) → `overrides` (MUI/`!important`/`cursor:none`). Priority increases downward: `custom` overrides `components`, `routes` overrides components — RARE, `overrides` = last resort.
 - Every co-located `*.css` MUST be in the correct `@layer` (`@layer components { … }` / `@layer custom { … }` / `@layer routes { … }`). `@keyframes` outside `@layer` (top-level, global, no specificity). Components with MD3 base + custom parts → **both** `@layer components` and `@layer custom` (MD3 base in `components`, custom variants in `custom`).
+- **Co-located CSS registration (CRITICAL):** ALWAYS import every co-located `*.css` **once in `app/styles/main.css`** — **NEVER** `import "./foo.css"` inside a `.tsx` file. Vite compiles standalone TSX CSS imports outside `main.css`'s Tailwind v4 `@theme` context, causing `@apply` to fail or lose custom tokens.
+- **Theme switching cascade & OKLCH powerless hue (CRITICAL):** `html.dark` and `html.light` in `app/styles/theme.css` MUST stay **unlayered** (OUTSIDE `@layer base`). Because `main.css` declares `@layer reset, base, ...` before `@import "tailwindcss"`, Tailwind's `@layer theme` (`:root` dark defaults) has higher cascade priority than `@layer base` — putting `html.light` inside `@layer base` silently breaks light mode! Pure achromatic colors (`chroma = 0`) mixed via `color-mix(in oklch, ...)` MUST use powerless hue `none` (`oklch(100% 0 none)`), never `0deg` (which pulls OKLCH interpolation toward red).
 
 ### Co-located `.css` — wrapping examples
 
@@ -429,6 +463,10 @@ Right — always wrap in `@media (hover: hover)`:
 
 ## Don't (CSS mechanics)
 
+- Assuming `1rem = 16px` — root is fluid `~6.86–8px` (raw `rem` = 2× standard); never `text-xs`/`text-base` (disabled) or raw `font-size < 1.5rem`.
+- `import "./foo.css"` inside `.tsx` — always register co-located `.css` once in `app/styles/main.css`.
+- Wrapping `html.light` / `html.dark` inside `@layer base` (loses to `@layer theme`), or using `oklch(100% 0 0deg)` in OKLCH `color-mix()` (use powerless hue `oklch(100% 0 none)`).
+- Mismatched heights (`min-height` vs `padding`) on adjacent bordered headers or sibling toolbar controls — share an exact height token.
 - `@material/web`/lit — pure React MD3.
 - Non-`.css` style files / `*.style.*` — only `*.css`.
 - `sm:`/`md:`/`lg:`/`xl:` Tailwind variants (disabled) — use custom breakpoints (`tokens.md`).

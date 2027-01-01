@@ -191,9 +191,11 @@
     @apply fixed
       z-floating-control
       overflow-y-auto
-      max-h-[20rem]
-      min-w-[8rem]
+      max-h-[36rem]
+      min-w-[16rem]
       p-1
+      border
+      border-outline-variant
       rounded-md
       shadow-md
       duration-short-3

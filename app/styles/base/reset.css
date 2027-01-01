@@ -61,9 +61,9 @@
     appearance: none;
   }
 
-  /* 8. Reset input */
+  /* 8. Reset input (keep native appearance on checkbox/radio so GFM task lists & native controls stay visible) */
 
-  input {
+  input:not([type="checkbox"], [type="radio"]) {
     padding: 0;
     background: none;
     color: inherit;

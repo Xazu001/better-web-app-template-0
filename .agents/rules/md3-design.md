@@ -388,7 +388,7 @@ Layout grid (`w-mod-unit-*`, `cont`, `px-site`) → `tokens.md` § "w-mod-unit".
 
 ## 9. MD3 new component checklist
 
-1. `import "./{component}.css"` at the top of TSX.
+1. Register `./{component}.css` once in `app/styles/main.css` — **NEVER** `import "./{component}.css"` at the top of TSX (Tailwind v4 `@apply` requires compilation through `main.css`).
 2. TSX structure (CVA, `useRipple`, `cn`, `data-state`, render spans) → `components.md` § "TSX — structure".
 3. CSS in `@layer components`, sections in order, `@apply` with property order → `styling.md` § "@layer cascade" + "Property order".
 4. State layer + uix-ripple (`bg-current`, `opacity-[0.1]`, `--ripple-color` in variant) → § 3 + § 4.
@@ -433,6 +433,10 @@ Layout grid (`w-mod-unit-*`, `cont`, `px-site`) → `tokens.md` § "w-mod-unit".
 - `data-state` for hover/focus/pressed → these are interactive states (state layer), not logical.
 - `variant="filled"`/`"tonal"`/`"text"` (textbook MD3) → our variants are color roles.
 - Separate `IconButton` component → `<Button iconButton />`.
+- Raw `<button>`/`<input>`/`<select>` for interactive controls when an MD3 component (`Button`, `Checkbox`, `Switch`, `Select`, `TextField`, `Chip`) exists — loses state layer, ripple, and calibrated height.
+- Assuming `1rem = 16px`, using disabled `text-xs`/`text-base`, or setting `font-size < 1.5rem` → `styling.md` § "Fluid `rem` scale & sizing math".
+- Mismatched heights (`min-height` vs `padding`) on adjacent bordered headers or sibling toolbar controls — share an exact height token (`h-top-app-bar-md`, `h-btn-sm`, etc.).
+- Wrapping `html.light` inside `@layer base` or using `0deg` hue on pure white (`oklch(100% 0 none)` required for OKLCH `color-mix()`).
 - Mixing `variant` with inline colors (`className="bg-red-500"`).
 - Adding `variant` to components that don't have it (TextField, Checkbox, Select) — they get color from function/focus/checked.
 

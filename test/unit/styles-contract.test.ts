@@ -12,6 +12,7 @@ const main = read("main.css");
 const theme = read("theme.css");
 const tokens = read("utilities/tokens.css");
 const ui = read("utilities/ui.css");
+const reset = read("base/reset.css");
 
 describe("stylesheet layout", () => {
   it("has no leftover theme/ directory or utilities/theme.css", () => {
@@ -41,9 +42,15 @@ describe("token ownership", () => {
     expect(tokens).toContain("--ease-ui");
   });
 
-  it("utilities/ui.css owns the component geometry", () => {
+  it("utilities/ui.css owns the component geometry calibrated for the fluid root", () => {
     for (const name of [
       "--size-btn-md: 5.5rem",
+      "--size-icon-btn-md: 5rem",
+      "--size-fab-md: 7rem",
+      "--size-chip-sm: 3.5rem",
+      "--size-chip-md: 4.25rem",
+      "--size-nav-bar: 9rem",
+      "--size-top-app-bar-md: 8rem",
       "--size-checkbox-md: 3.25rem",
       "--height-btn-md: var(--size-btn-md)",
       "--width-checkbox-md: var(--size-checkbox-md)"
@@ -54,12 +61,23 @@ describe("token ownership", () => {
 });
 
 describe("theme.css owns the whole palette", () => {
-  it("keeps the dark defaults and the light override block", () => {
+  it("keeps the dark defaults and an unlayered light override block with powerless white hue", () => {
     expect(theme).toContain("--color-surface: oklch(16% 0.015 264deg)");
     expect(theme).toContain("--color-primary: oklch(65% 0.19 262deg)");
     expect(theme).toContain("--color-scrim: oklch(0% 0 0deg / 60%)");
     expect(theme).toMatch(/html\.dark\s*\{[^}]*color-scheme:\s*dark/);
-    expect(theme).toMatch(/html\.light\s*\{[^}]*--color-surface:\s*oklch\(100% 0 0deg\)/);
+    expect(theme).toMatch(/html\.light\s*\{[^}]*--color-surface:\s*oklch\(100% 0 none\)/);
     expect(theme).toMatch(/html\.light\s*\{[\s\S]*color-scheme:\s*light/);
+    // html.light must stay unlayered so it overrides Tailwind's @layer theme :root palette
+    expect(theme).not.toMatch(/@layer\s+base\s*\{[\s\S]*html\.light/);
+  });
+
+  it("disables uncalibrated default Tailwind text-* and breakpoint-* scales", () => {
+    expect(theme).toContain("--text-*: initial;");
+    expect(theme).toContain("--breakpoint-*: initial;");
+  });
+
+  it("keeps native checkbox and radio appearance intact in reset.css", () => {
+    expect(reset).toContain('input:not([type="checkbox"], [type="radio"])');
   });
 });

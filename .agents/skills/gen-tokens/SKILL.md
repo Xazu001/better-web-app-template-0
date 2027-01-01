@@ -13,7 +13,7 @@ Tokens and utilities live exclusively in `app/styles/`:
 
 | What                                                                                                                                                                                  | File                                  |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `@theme` config (colors, breakpoints, spacing, font families)                                                                                                                         | `app/styles/theme.css`                |
+| `@theme` config (colors, `--breakpoint-*: initial;` + custom breakpoints, `--text-*: initial;`, `--spacing`, font families)                                                           | `app/styles/theme.css`                |
 | `@theme` glass variants                                                                                                                                                               | `app/styles/utilities/colors.css`     |
 | `@theme` design tokens (font weights, radius, shadow, z-index, motion, leading, tracking)                                                                                             | `app/styles/utilities/tokens.css`     |
 | `@theme inline` (fluid typography mapping → `text-*` utility)                                                                                                                         | `app/styles/theme.css`                |
@@ -25,7 +25,7 @@ Tokens and utilities live exclusively in `app/styles/`:
 | `@utility` links (uix-link-muted, uix-link-muted-primary-underline, uix-nav-link)                                                                                                     | `app/styles/utilities/links.css`      |
 | `@theme` component geometry (`--size-\*` + `--height-\*`/`--width-\*` mirrors) + `@utility` ui (state-layer, uix-ripple, ui-ripple-surface, ui-state-layer, uix-elevation-1-bordered) | `app/styles/utilities/ui.css`         |
 | `@utility` form (input-x-_, input-h-_, input-label, input-label-margin-_, input-label-gap-_)                                                                                          | `app/styles/utilities/form.css`       |
-| `@layer base` (`html.light` light-palette overrides + `color-scheme`)                                                                                                                 | `app/styles/theme.css`                |
+| Unlayered `html.dark` / `html.light` (light-palette overrides + powerless white hue `oklch(100% 0 none)` + `color-scheme`; MUST NOT be in `@layer base`)                              | `app/styles/theme.css`                |
 | `@layer reset` (box-sizing, margin reset, form typography, button/input reset, links/lists)                                                                                           | `app/styles/base/reset.css`           |
 | `@layer base` (MD3 scrollbar — Firefox + WebKit, `.no-scrollbar`)                                                                                                                     | `app/styles/base/scrollbar.css`       |
 | `@layer overrides` (react-toastify theme override)                                                                                                                                    | `app/styles/base/toastify.css`        |
@@ -39,12 +39,12 @@ Tokens and utilities live exclusively in `app/styles/`:
 
 ## Output format (sections in `tokens.md`)
 
-1. **General Rules** — invariants (OKLCH only, no ad-hoc tokens, size tokens in rem, breakpoint names).
+1. **General Rules** — invariants (fluid root `1rem ≈ 6.86–8px`, OKLCH only, powerless `none` hue on pure white, unlayered `html.light`, no ad-hoc tokens, size tokens in rem, disabled default `text-*`/`sm:`..`xl:`, custom breakpoint names).
 2. **Colors (OKLCH) — MD3 Roles** — table: `--color-*` | Tailwind utility | OKLCH value. Light-theme overrides from `theme.css` as a subsection.
-3. **Typography (fluid `clamp()`)** — `:root` `--fluid-text-*` + `@theme inline` mapping + fonts (`@theme`) + `@layer base` heading defaults + `@media (--bp-huge)` freeze.
-4. **Component Size Tokens (rem)** — `--size-*` → `size-*` / `h-*` / `w-*` utilities (with `--height-*` / `--width-*` mirrors) in a table per component (sm/md/lg/xl).
+3. **Typography (fluid `clamp()`)** — `:root` `--fluid-text-*` (with `≈ px (at 7–8px root)` column) + `@theme inline` mapping + fonts (`@theme`) + `@layer base` heading defaults + `@media (--bp-huge)` freeze.
+4. **Component Size Tokens (rem)** — `--size-*` → `size-*` / `h-*` / `w-*` utilities (with `--height-*` / `--width-*` mirrors and `≈ px at 8px root` column) in a table per component (sm/md/lg/xl).
 5. **Motion (MD3)** — `--ease-*` (easings) + `--duration-*` (durations).
-6. **Line height / Letter spacing / Radius / Z-index / Shadows / Spacing** — from `@theme`, with the utility names they generate.
+6. **Line height / Letter spacing / Radius / Z-index / Shadows / Spacing** — from `@theme`, with the utility names they generate and `≈ px at 8px root` for Radius and Spacing.
 7. **w-mod-unit (layout grid)** — `:root` vars (`--x-*`, `--spacing-*`) with `@media` overrides + `@utility` utils from `layout.css` in a table with definitions.
 8. **Unit scale** — `--container-unit-*` → `w-unit-*` / `min-w-unit-*` / `max-w-unit-*`.
 9. **Breakpoints** — `@theme --breakpoint-*` ↔ `@custom-media --bp-*` ↔ Tailwind variants (`phone:` … `huge:`) in a table.

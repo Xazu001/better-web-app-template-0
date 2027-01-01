@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useRouteLoaderData } from "react-router";
 
+import { Button } from "#/components/ui/button";
 import { Icon } from "#/components/ui/icon";
 
 import type { loader } from "#/root.server";
@@ -38,15 +39,25 @@ export function ThemeToggle() {
     setTheme(next);
   };
 
+  const themeIcon =
+    next === "light" ? (
+      <Icon.Sun size="sm" />
+    ) : next === "dark" ? (
+      <Icon.Moon size="sm" />
+    ) : (
+      <Icon.SunMoon size="sm" />
+    );
+
   return (
-    <button
+    <Button
       type="button"
+      variant="elevation-1"
+      size="sm"
+      iconButton
       onClick={toggle}
-      className="flex items-center justify-center p-1.5 hover:bg-elevation-1 rounded-md hover:text-on-surface text-on-surface-variant transition-colors"
       aria-label={`Switch to ${next} theme`}
       title={`${next[0].toUpperCase()}${next.slice(1)} theme`}
-    >
-      {next === "light" ? <Icon.Sun /> : next === "dark" ? <Icon.Moon /> : <Icon.SunMoon />}
-    </button>
+      Icon={themeIcon}
+    />
   );
 }

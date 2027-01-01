@@ -21,15 +21,15 @@
   /* Sizes */
 
   .ui-chip--sm {
-    @apply h-chip-sm px-1 text-sm;
+    @apply h-chip-sm px-2 text-sm;
   }
 
   .ui-chip--md {
-    @apply h-chip-md px-2 text-md;
+    @apply h-chip-md px-2.5 text-sm;
   }
 
   .ui-chip--lg {
-    @apply h-chip-lg px-3 text-lg;
+    @apply h-chip-lg px-3 text-md;
   }
 
   .ui-chip__ripple {

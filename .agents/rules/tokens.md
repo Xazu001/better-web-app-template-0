@@ -1,7 +1,7 @@
 # Design Tokens — rules for using tokens from `app/styles/`
 
 > Source: `app/styles/theme.css` (`@theme` config + `--color-*` palette, `@theme inline`, `:root`, `@custom-media`) + `app/styles/utilities/colors.css` (`@theme` glass variants + `*-tone-*` utilities) + `app/styles/utilities/tokens.css` (`@theme` design tokens) + `app/styles/utilities/ui.css` (`@theme` component geometry + `@utility` overlay primitives) + `app/styles/utilities/animations.css` (`@layer components` + keyframes) + `app/styles/base/*.css` (`@layer reset/base/overrides`) + `app/styles/utilities/*.css` (`@utility`). The layer ordering declaration `@layer reset, base, components, custom, routes, overrides;` is the first statement of `app/styles/main.css` and repeated in `app/root.tsx` as an inline `<style>`.
-> **Themes:** dark palette is the `@theme` default; `html.light` re-declares `--color-*` with light values in `app/styles/theme.css`. Theme cookie: `light`/`dark`/`system` (`server/lib/cookies/cookies.ts`). MD3 concepts (color roles, elevation, state layer) → `md3-design.md`. CSS mechanics (`@layer`, `color-mix`, hover gating) → `styling.md`. Component implementation (CVA, BEM, size variants) → `components.md`.
+> **Themes:** dark palette is the `@theme` default (`@layer theme`); **unlayered** `html.light` re-declares `--color-*` with light values at the end of `app/styles/theme.css` (using powerless white hue `--color-surface: oklch(100% 0 none)` so OKLCH `color-mix()` does not drift toward red). Theme cookie: `light`/`dark`/`system` (`server/lib/cookies/cookies.ts`). MD3 concepts (color roles, elevation, state layer) → `md3-design.md`. CSS mechanics (`@layer`, fluid `rem` scale math, `color-mix`, hover gating) → `styling.md`. Component implementation (CVA, BEM, size variants) → `components.md`.
 
 ## Contents
 
@@ -26,8 +26,10 @@
 - Do not define static `*-hover`, `*-active`, `*-pressed`, `*-disabled` tokens — implement state layers via `color-mix()` in component CSS (see `styling.md` and the `@utility` section below). Exception: `--color-kit-play-primary-hover` is a runtime variable set from kit data.
 - Colors must use only OKLCH (or `color-mix()` in OKLCH). No HEX/RGB/HSL in tokens.
 - All percentage values in `color-mix()` are multiples of 5 (e.g. `30%`, `70%`, `20%`).
+- **Fluid root `1rem ≈ 6.86–8px`** (frozen at `8px` above `1920px` / `--bp-huge`) — **NOT 16px**. Raw CSS `rem` = ~2× standard 16px-based `rem`; prefer Tailwind utilities (`--spacing: 0.75rem`) and theme tokens. Full conversion table → `styling.md` § "Fluid `rem` scale & sizing math".
 - Size tokens are in `rem`, not on the `--spacing` scale. For width+height use `size-*`; for height-only use `h-*`; for width-only use `w-*`.
-- Project breakpoints are `phone`/`tablet`/`desktop`/`large-desktop`/`xlarge-desktop`/`2xlarge-desktop`/`huge` — NOT `sm`/`md`/`lg`/`xl`.
+- Default Tailwind `text-*` (`text-xs`, `text-base`, `text-6xl`..`text-9xl`) and `sm:`/`md:`/`lg:`/`xl:`/`2xl:` breakpoints are **disabled** (`--text-*: initial;`, `--breakpoint-*: initial;`). Project breakpoints are `phone`/`tablet`/`desktop`/`large-desktop`/`xlarge-desktop`/`2xlarge-desktop`/`huge`.
+- `html.light` overrides in `app/styles/theme.css` MUST stay **unlayered** (outside `@layer base`), and pure white uses powerless hue `oklch(100% 0 none)` for clean OKLCH `color-mix()`.
 
 ## Colors (OKLCH) — MD3 Roles
 
@@ -147,18 +149,18 @@ Set dynamically on `document.body` by `getKitColorVars()` in `app/lib/hooks/use-
 
 ### `:root` fluid vars
 
-| Var                | Value                                                        | Notes                                                                                                |
-| ------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `--f-font-size`    | `clamp(calc(18rem / 10.5), 15.5vw / 7.68, calc(32rem / 16))` | Base `font-size` for `rem`. In `:root` `font-size` is computed as `calc(var(--f-font-size) * 0.25)`. |
-| `--fluid-text-sm`  | `clamp(1.75rem, 1.75vw, 1.75rem)`                            | Min = max, so effectively a fixed 1.75rem.                                                           |
-| `--fluid-text-md`  | `clamp(1.75rem, 2vw, 2rem)`                                  | Default body size.                                                                                   |
-| `--fluid-text-lg`  | `clamp(2rem, 2.5vw, 2.5rem)`                                 | —                                                                                                    |
-| `--fluid-text-xl`  | `clamp(2.5rem, 3vw, 3rem)`                                   | —                                                                                                    |
-| `--fluid-text-2xl` | `clamp(3rem, 4vw, 4rem)`                                     | —                                                                                                    |
-| `--fluid-text-3xl` | `clamp(3.5rem, 5.5vw, 5.5rem)`                               | —                                                                                                    |
-| `--fluid-text-4xl` | `clamp(4rem, 7vw, 7rem)`                                     | —                                                                                                    |
-| `--fluid-text-5xl` | `clamp(1rem, 9vw, 9rem)`                                     | **FIXME:** min 1rem is suspicious — requires verification.                                           |
-| `--fluid-text-0`   | `clamp(5rem, 16vw, 16.5rem)`                                 | Hero display (`.h0`).                                                                                |
+| Var                | Value                                                        | ≈ px (at 7–8px root) | Notes                                                                                                |
+| ------------------ | ------------------------------------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------------- |
+| `--f-font-size`    | `clamp(calc(18rem / 10.5), 15.5vw / 7.68, calc(32rem / 16))` | `~6.86–8px` root     | Base `font-size` for `rem`. In `:root` `font-size` is computed as `calc(var(--f-font-size) * 0.25)`. |
+| `--fluid-text-sm`  | `clamp(1.75rem, 1.75vw, 1.75rem)`                            | `12–14px`            | Min = max (`1.75rem`). Smallest allowed UI text (`text-xs` / `text-base` are disabled).              |
+| `--fluid-text-md`  | `clamp(1.75rem, 2vw, 2rem)`                                  | `12–16px`            | Default body size.                                                                                   |
+| `--fluid-text-lg`  | `clamp(2rem, 2.5vw, 2.5rem)`                                 | `14–20px`            | —                                                                                                    |
+| `--fluid-text-xl`  | `clamp(2.5rem, 3vw, 3rem)`                                   | `17–24px`            | —                                                                                                    |
+| `--fluid-text-2xl` | `clamp(3rem, 4vw, 4rem)`                                     | `21–32px`            | —                                                                                                    |
+| `--fluid-text-3xl` | `clamp(3.5rem, 5.5vw, 5.5rem)`                               | `24–44px`            | —                                                                                                    |
+| `--fluid-text-4xl` | `clamp(4rem, 7vw, 7rem)`                                     | `27–56px`            | —                                                                                                    |
+| `--fluid-text-5xl` | `clamp(4.5rem, 9vw, 9rem)`                                   | `31–72px`            | `h1` default.                                                                                        |
+| `--fluid-text-0`   | `clamp(5rem, 16vw, 16.5rem)`                                 | `34–132px`           | Hero display (`.h0`).                                                                                |
 
 ### `@theme inline` mapping → `text-*` utility
 
@@ -218,24 +220,24 @@ Above `1920px` fluid typography freezes to fixed values, and the root `font-size
 
 ## Component Size Tokens (rem)
 
-`--size-*` generates `size-*` (w+h). `--height-*` mirrors for `h-*`, `--width-*` mirrors for `w-*`. Values in `rem`, defined in `app/styles/utilities/ui.css`.
+`--size-*` generates `size-*` (w+h). `--height-*` mirrors for `h-*`, `--width-*` mirrors for `w-*`. Values in `rem` (calibrated for `~6.86–8px` root), defined in `app/styles/utilities/ui.css`.
 
-| Component     | sm     | md     | lg     | xl  | Notes                                                  |
-| ------------- | ------ | ------ | ------ | --- | ------------------------------------------------------ |
-| `btn`         | `4`    | `5.5`  | `7.5`  | —   | `size-*`, `h-*`                                        |
-| `icon-btn`    | `2.5`  | `3`    | `3.5`  | —   | square; `size-*`, `h-*`                                |
-| `fab`         | `2.5`  | `3.5`  | `6`    | —   | `size-*`, `h-*`                                        |
-| `chip`        | `2`    | `2.25` | `2.5`  | —   | `size-*`, `h-*`                                        |
-| `text-field`  | `4`    | `5.5`  | `7.5`  | —   | `size-*`, `h-*`                                        |
-| `seg-btn`     | `4`    | `5.5`  | `7.5`  | —   | height per item; `size-*`, `h-*`                       |
-| `checkbox`    | `2.75` | `3.25` | `3.75` | —   | square; `size-*`, `h-*`, `w-*`                         |
-| `switch`      | `3.5`  | `4.5`  | `5.5`  | —   | width; `h-*` = `size-switch-*`; `size-*`, `h-*`        |
-| `avatar`      | `2.5`  | `3`    | `4`    | `5` | square; `size-*`, `h-*`                                |
-| `badge`       | `1.25` | `1.5`  | `1.75` | —   | `size-*` (no `h-*` / `w-*` mirrors)                    |
-| `list-item`   | `4`    | `5`    | `6`    | —   | `size-*`, `h-*`                                        |
-| `nav-bar`     | —      | `5`    | —      | —   | `h-*` only (single)                                    |
-| `top-app-bar` | `4`    | `7`    | `9.5`  | —   | `h-*` only                                             |
-| `panel-btn`   | —      | `6`    | —      | —   | kit-play main/secondary action height; `size-*`, `h-*` |
+| Component     | sm     | md     | lg     | xl  | ≈ px at 8px root (sm/md/lg) | Notes                                                  |
+| ------------- | ------ | ------ | ------ | --- | --------------------------- | ------------------------------------------------------ |
+| `btn`         | `4`    | `5.5`  | `7.5`  | —   | `32 / 44 / 60px`            | `size-*`, `h-*`                                        |
+| `icon-btn`    | `4`    | `5`    | `6`    | —   | `32 / 40 / 48px`            | square; `size-*`, `h-*`                                |
+| `fab`         | `5`    | `7`    | `10`   | —   | `40 / 56 / 80px`            | `size-*`, `h-*`                                        |
+| `chip`        | `3.5`  | `4.25` | `5`    | —   | `28 / 34 / 40px`            | `size-*`, `h-*`                                        |
+| `text-field`  | `4`    | `5.5`  | `7.5`  | —   | `32 / 44 / 60px`            | `size-*`, `h-*`                                        |
+| `seg-btn`     | `4`    | `5.5`  | `7.5`  | —   | `32 / 44 / 60px`            | height per item; `size-*`, `h-*`                       |
+| `checkbox`    | `2.75` | `3.25` | `3.75` | —   | `22 / 26 / 30px`            | square; `size-*`, `h-*`, `w-*`                         |
+| `switch`      | `3.5`  | `4.5`  | `5.5`  | —   | `28 / 36 / 44px`            | width; `h-*` = `size-switch-*`; `size-*`, `h-*`        |
+| `avatar`      | `2.5`  | `3`    | `4`    | `5` | `20 / 24 / 32 / 40px`       | square; `size-*`, `h-*`                                |
+| `badge`       | `1.25` | `1.5`  | `1.75` | —   | `10 / 12 / 14px`            | `size-*` (no `h-*` / `w-*` mirrors)                    |
+| `list-item`   | `4`    | `5`    | `6`    | —   | `32 / 40 / 48px`            | `size-*`, `h-*`                                        |
+| `nav-bar`     | —      | `9`    | —      | —   | `72px`                      | `h-*` only (single)                                    |
+| `top-app-bar` | `5.5`  | `8`    | `10.5` | —   | `44 / 64 / 84px`            | `h-*` only                                             |
+| `panel-btn`   | —      | `6`    | —      | —   | `48px`                      | kit-play main/secondary action height; `size-*`, `h-*` |
 
 ## Motion (MD3)
 
@@ -293,16 +295,16 @@ Tokens are the default, but **not mandatory** — an arbitrary value is fine whe
 
 ### Radius (`@theme` → `rounded-*`)
 
-| Var / Utility                    | Value                                       |
-| -------------------------------- | ------------------------------------------- |
-| `--radius-unit`                  | `1rem`                                      |
-| `--radius-xs` / `rounded-xs`     | `calc(var(--radius-unit) * 1)` = `1rem`     |
-| `--radius-sm` / `rounded-sm`     | `calc(var(--radius-unit) * 2)` = `2rem`     |
-| `--radius-md` / `rounded-md`     | `calc(var(--radius-unit) * 2.5)` = `2.5rem` |
-| `--radius-lg` / `rounded-lg`     | `calc(var(--radius-unit) * 3)` = `3rem`     |
-| `--radius-xl` / `rounded-xl`     | `calc(var(--radius-unit) * 4)` = `4rem`     |
-| `--radius-2xl` / `rounded-2xl`   | `calc(var(--radius-unit) * 6)` = `6rem`     |
-| `--radius-full` / `rounded-full` | `9999px`                                    |
+| Var / Utility                    | Value                                       | ≈ px at 8px root |
+| -------------------------------- | ------------------------------------------- | ---------------- |
+| `--radius-unit`                  | `1rem`                                      | `8px`            |
+| `--radius-xs` / `rounded-xs`     | `calc(var(--radius-unit) * 1)` = `1rem`     | `8px`            |
+| `--radius-sm` / `rounded-sm`     | `calc(var(--radius-unit) * 2)` = `2rem`     | `16px`           |
+| `--radius-md` / `rounded-md`     | `calc(var(--radius-unit) * 2.5)` = `2.5rem` | `20px`           |
+| `--radius-lg` / `rounded-lg`     | `calc(var(--radius-unit) * 3)` = `3rem`     | `24px`           |
+| `--radius-xl` / `rounded-xl`     | `calc(var(--radius-unit) * 4)` = `4rem`     | `32px`           |
+| `--radius-2xl` / `rounded-2xl`   | `calc(var(--radius-unit) * 6)` = `6rem`     | `48px`           |
+| `--radius-full` / `rounded-full` | `9999px`                                    | pill             |
 
 ### Z-index (`@theme` → `z-*`)
 
@@ -336,9 +338,9 @@ Most custom elevation shadow tokens have been removed — elevation is implement
 
 ### Spacing (`@theme`)
 
-| Var         | Value     | Note                                                                                                                                                                                               |
-| ----------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--spacing` | `0.75rem` | Base unit for `gap-*`, `p-*`, `m-*`, `w-*`, `h-*`, `inset-*`. Tailwind v4 multiplies `var(--spacing) * N`. Raised to `0.75rem` (3× default), because the root `font-size` is smaller (fluid text). |
+| Var         | Value     | ≈ px at 8px root (per N)                                                   | Note                                                                                                                                                                                               |
+| ----------- | --------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--spacing` | `0.75rem` | `1` = 6px · `2` = 12px · `3` = 18px · `4` = 24px · `6` = 36px · `8` = 48px | Base unit for `gap-*`, `p-*`, `m-*`, `w-*`, `h-*`, `inset-*`. Tailwind v4 multiplies `var(--spacing) * N`. Raised to `0.75rem` (3× default), because the root `font-size` is smaller (fluid text). |
 
 ## w-mod-unit (layout grid)
 
@@ -400,17 +402,17 @@ Own named width scale — `--container-unit-*` tokens in `@theme` (`app/styles/u
 
 ## Custom `@utility` (`utilities/*.css`)
 
-| Utility                            | File        | Definition                                                                                                         |
-| ---------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `uix-link-muted`                   | `links.css` | `text-on-surface-variant` + hover → `text-on-surface`                                                              |
-| `uix-link-muted-primary-underline` | `links.css` | `underline text-primary`                                                                                           |
+| Utility                            | File        | Definition                                                                                                                                                              |
+| ---------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `uix-link-muted`                   | `links.css` | `text-on-surface-variant` + hover → `text-on-surface`                                                                                                                   |
+| `uix-link-muted-primary-underline` | `links.css` | `underline text-primary`                                                                                                                                                |
 | `uix-link-primary`                 | `links.css` | `font-medium no-underline text-primary duration-medium-3` + hover → `underline text-tone-primary/112` + focus → `outline-2 outline-offset-2 outline-primary rounded-sm` |
-| `uix-nav-link`                     | `links.css` | `px-2 py-1 rounded-sm text-on-surface-variant` + hover → `color-mix(surface 75%, transparent)` + `text-on-surface` |
-| `state-layer`                      | `ui.css`    | `position: relative; isolation: isolate`                                                                           |
-| `uix-ripple`                       | `ui.css`    | `position: absolute; inset: 0; overflow: hidden; pointer-events: none`                                             |
-| `ui-ripple-surface`                | `ui.css`    | `__ripple` overlay primitive (absolute inset-0 z-below overflow-hidden rounded-[inherit] pointer-events-none)      |
-| `ui-state-layer`                   | `ui.css`    | `__state-layer` overlay primitive (absolute inset-0 bg-current rounded-[inherit] opacity-0 transition-opacity)     |
-| `uix-elevation-1-bordered`         | `ui.css`    | `bg-elevation-1 border border-outline-variant rounded-xl`                                                          |
+| `uix-nav-link`                     | `links.css` | `px-2 py-1 rounded-sm text-on-surface-variant` + hover → `color-mix(surface 75%, transparent)` + `text-on-surface`                                                      |
+| `state-layer`                      | `ui.css`    | `position: relative; isolation: isolate`                                                                                                                                |
+| `uix-ripple`                       | `ui.css`    | `position: absolute; inset: 0; overflow: hidden; pointer-events: none`                                                                                                  |
+| `ui-ripple-surface`                | `ui.css`    | `__ripple` overlay primitive (absolute inset-0 z-below overflow-hidden rounded-[inherit] pointer-events-none)                                                           |
+| `ui-state-layer`                   | `ui.css`    | `__state-layer` overlay primitive (absolute inset-0 bg-current rounded-[inherit] opacity-0 transition-opacity)                                                          |
+| `uix-elevation-1-bordered`         | `ui.css`    | `bg-elevation-1 border border-outline-variant rounded-xl`                                                                                                               |
 
 ## `@layer components` + keyframes
 

@@ -98,22 +98,27 @@
 
   .ui-dialog__close-state-layer,
   .play-dialog__close-state-layer {
-    @apply absolute inset-0 bg-current rounded-full opacity-0
-      duration-medium-2 ease-ui transition-opacity;
+    @apply ui-state-layer;
   }
 
-  .ui-dialog__close:hover .ui-dialog__close-state-layer,
-  .play-dialog__close:hover .play-dialog__close-state-layer {
-    @apply opacity-[0.08];
-  }
-
-  .ui-dialog__close.is-pressed .ui-dialog__close-state-layer,
-  .play-dialog__close.is-pressed .play-dialog__close-state-layer {
-    @apply opacity-[0.12];
+  .ui-dialog__close:focus-visible .ui-dialog__close-state-layer,
+  .ui-dialog__close:active .ui-dialog__close-state-layer,
+  .ui-dialog__close--pressed .ui-dialog__close-state-layer,
+  .play-dialog__close:focus-visible .play-dialog__close-state-layer,
+  .play-dialog__close:active .play-dialog__close-state-layer,
+  .play-dialog__close--pressed .play-dialog__close-state-layer {
+    @apply opacity-[0.1];
   }
 
   .ui-dialog__close-ripple,
   .play-dialog__close-ripple {
-    @apply absolute inset-0 overflow-hidden rounded-full;
+    @apply ui-ripple-surface;
+  }
+
+  @media (hover: hover) {
+    .ui-dialog__close:hover .ui-dialog__close-state-layer,
+    .play-dialog__close:hover .play-dialog__close-state-layer {
+      @apply opacity-[0.1];
+    }
   }
 }

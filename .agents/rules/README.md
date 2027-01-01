@@ -83,6 +83,10 @@ Details + OK/FORBIDDEN examples → `aliases.md`.
 
 ## Key rules summary (details in topic files)
 
+- **Fluid `rem` scale (CRITICAL):** `:root` `font-size` is fluid **`~6.86–8px`** (frozen `8px` at `huge`), **NOT 16px**. Prefer calibrated utilities/tokens (`--spacing: 0.75rem`, `text-sm`..`text-5xl`/`text-0`, `rounded-xs`..`rounded-2xl`, `h-{comp}-*`, `max-w-unit-*`). Raw CSS `rem` = **2× standard 16px-based `rem`**; never `font-size < 1.5rem`; default Tailwind `text-xs` & `text-base` are disabled. → `styling.md` § "Fluid `rem` scale & sizing math"
+- **Co-located CSS imports:** register every `.css` once in `app/styles/main.css` — **never** `import "./foo.css"` inside a `.tsx` file (breaks Tailwind v4 `@apply`). → `styling.md` § "@layer cascade"
+- **Adjacent bar & control height parity:** adjacent horizontal headers with bottom borders MUST share an exact `height` token (`height: var(--height-top-app-bar-md)` + `shrink-0`), never `min-height` vs padding; sibling toolbar controls MUST share the same height token (`h-btn-sm` etc.). → `styling.md` § "Fluid `rem` scale & sizing math"
+- **Theme overrides:** `html.light` / `html.dark` in `app/styles/theme.css` MUST stay **unlayered** (outside `@layer base`), and achromatic colors (`chroma = 0`) used in OKLCH `color-mix()` MUST use powerless hue `none` (`oklch(100% 0 none)`). → `styling.md` § "@layer cascade"
 - **Comments (TS/TSX):** code documents itself — a comment only when it adds context not detectable from names/types/structure. When: non-obvious business logic ("why"), workarounds with source, security/performance decisions, `TODO[data]` (mandatory format: `// TODO[2025-03-01]: …`), non-trivial algorithms. Never: restating code in words, commented-out code (delete — history is in git), JSDoc when the name explains it, fields repeating the name (`/** The name */ name: string`), flow narration (`// Add to history`).
 - **Comments (CSS):** even rarer than TS. Allowed: section label in a large stylesheet, browser workarounds, non-obvious `@apply`. Inline format (block comment), **not** three separate lines like TS splitters. Empty line after the label.
 - **Hover gating:** every raw `:hover` in `.css` **must** be inside `@media (hover: hover) { ... }`. Tailwind `hover:` in TSX — already gated. `:active` / `:focus-visible` — NOT gated. → `styling.md` § "Hover gating"
@@ -99,7 +103,7 @@ Details + OK/FORBIDDEN examples → `aliases.md`.
 - **Ripple:** `useRipple` → `{ surfaceRef, handlers, rippleState }`, ~600ms, from the point of touch. → `md3-design.md` § "Ripple"
 - **Variant = color role:** shape and appearance from `.css`, color from `variant`. No `color` prop, no variants like `filled`/`outlined`. → `md3-design.md` § "Variant = color role"
 - **Elevation without shadows:** surface hierarchy (`surface` → `elevation-1` → `elevation-2` → `float` → `popover`) instead of decorative shadows. → `md3-design.md` § "Elevation"
-- **Icons scale with `size`:** every inline icon (`__icon`, `__chevron`, `__check`, `__trailing`) scales with the component's `size` (sm=1.25rem, md=1.5rem, lg=1.75rem) via `.css` rules scoped by the size modifier — never a fixed size that ignores `size`. For portaled content (Select/Menu/Dialog) the size class goes on the portal root. → `components.md` § "Icons scale with `size`"
+- **Icons scale with `size`:** every inline icon (`__icon`, `__chevron`, `__check`, `__trailing`) scales with the component's `size` (sm=1.5rem, md=1.75rem, lg=2rem) via `.css` rules scoped by the size modifier — never a fixed size that ignores `size`. For portaled content (Select/Menu/Dialog) the size class goes on the portal root. → `components.md` § "Icons scale with `size`"
 
 ## Markdown tables
 

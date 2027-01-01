@@ -45,10 +45,6 @@
     transition-timing-function: var(--ease-ui);
   }
 
-  *::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-outline);
-  }
-
   *::-webkit-scrollbar-thumb:active {
     background-color: var(--color-on-surface-variant);
   }
@@ -61,6 +57,12 @@
 
   .no-scrollbar {
     @apply no-scrollbar;
+  }
+
+  @media (hover: hover) {
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: var(--color-outline);
+    }
   }
 }
 

@@ -14,7 +14,7 @@ Category choice = scope and convention decision. A UI component must be generic,
 
 ## Styles — layers
 
-UI/custom components ALWAYS use `@apply` in co-located `.css` (never long inline). Pages components: inline Tailwind by default, `.css` only when complicated → § "Pages components (route-specific)". UI → `@layer components`, custom → `@layer custom`, pages → `@layer custom` (or `routes`), mix → both. Keyframes outside `@layer`. Full cascade rules → `styling.md` § "@layer cascade".
+UI/custom components ALWAYS use `@apply` in co-located `.css` (never long inline). Pages components: inline Tailwind by default, `.css` only when complicated → § "Pages components (route-specific)". UI → `@layer components`, custom → `@layer custom`, pages → `@layer custom` (or `routes`), mix → both. Keyframes outside `@layer`. Register every co-located `.css` **once in `app/styles/main.css`** — **NEVER** `import "./{component}.css"` from `.tsx` (breaks Tailwind v4 `@apply`). Full cascade & fluid `rem` sizing rules → `styling.md`.
 
 ## File naming
 
@@ -237,10 +237,10 @@ Both `__ripple` and `__state-layer` MUST use `rounded-[inherit]` — NEVER a har
 
 `app/styles/utilities/ui.css` defines two `@utility` primitives that encapsulate the full overlay pattern. Use them via `@apply` in component `__ripple` / `__state-layer` instead of repeating 6-7 declarations:
 
-| Utility | Replaces | Used on |
-| --- | --- | --- |
-| `ui-ripple-surface` | `absolute inset-0 z-below overflow-hidden rounded-[inherit] pointer-events-none` | `__ripple` overlay |
-| `ui-state-layer` | `absolute inset-0 bg-current rounded-[inherit] opacity-0 pointer-events-none transition-opacity` | `__state-layer` overlay |
+| Utility             | Replaces                                                                                         | Used on                 |
+| ------------------- | ------------------------------------------------------------------------------------------------ | ----------------------- |
+| `ui-ripple-surface` | `absolute inset-0 z-below overflow-hidden rounded-[inherit] pointer-events-none`                 | `__ripple` overlay      |
+| `ui-state-layer`    | `absolute inset-0 bg-current rounded-[inherit] opacity-0 pointer-events-none transition-opacity` | `__state-layer` overlay |
 
 ```css
 /* PREFERRED — one line, no boilerplate */
@@ -280,17 +280,17 @@ Applies to ALL components in `app/components/` (ui, custom, pages) that render a
 
 `data-state` values used in code (TSX + CSS selectors). Interactive state (hover/focus/pressed) is NOT via `data-state` — via `__state-layer` overlay.
 
-| Value | When | Where |
-| --- | --- | --- |
-| `enabled` | default; `state="default"` maps to `enabled` | Button, Chip, Select, Switch, Checkbox, etc. |
-| `disabled` | `state="disabled"` or `disabled` prop | all interactive |
-| `loading` | `state="loading"` | Button |
-| `selected` | toggle (Button `selected`), SegmentedButton item, Chip filter | Button, SegmentedButton, Chip, Select item |
-| `checked` | Checkbox, Switch, Radio — checked state | Checkbox, Switch |
-| `indeterminate` | Checkbox — indeterminate state (tri-state) | Checkbox |
-| `open` / `closed` | Dialog, Menu, NavDrawer, Select — open state | Menu, Select, (Dialog/NavDrawer) |
-| `error` | validation error state | TextField, TextArea, Select |
-| `focused` | manually managed focus (e.g. TextArea) | TextArea |
+| Value             | When                                                          | Where                                        |
+| ----------------- | ------------------------------------------------------------- | -------------------------------------------- |
+| `enabled`         | default; `state="default"` maps to `enabled`                  | Button, Chip, Select, Switch, Checkbox, etc. |
+| `disabled`        | `state="disabled"` or `disabled` prop                         | all interactive                              |
+| `loading`         | `state="loading"`                                             | Button                                       |
+| `selected`        | toggle (Button `selected`), SegmentedButton item, Chip filter | Button, SegmentedButton, Chip, Select item   |
+| `checked`         | Checkbox, Switch, Radio — checked state                       | Checkbox, Switch                             |
+| `indeterminate`   | Checkbox — indeterminate state (tri-state)                    | Checkbox                                     |
+| `open` / `closed` | Dialog, Menu, NavDrawer, Select — open state                  | Menu, Select, (Dialog/NavDrawer)             |
+| `error`           | validation error state                                        | TextField, TextArea, Select                  |
+| `focused`         | manually managed focus (e.g. TextArea)                        | TextArea                                     |
 
 Mapping in TSX: `const uiState = isError ? "error" : props.disabled ? "disabled" : "enabled"` (TextField) or `selected ? "selected" : state === "default" ? "enabled" : state` (Button/Chip). Never keep `hover`/`focus`/`pressed` in `data-state`.
 
@@ -305,10 +305,10 @@ Mapping in TSX: `const uiState = isError ? "error" : props.disabled ? "disabled"
 Every inline icon rendered inside a component (`__icon`, `__chevron`, `__check`, `__trailing`, etc.) MUST scale with the component's `size` — never a hardcoded fixed size that ignores `size`. Default mapping (no token needed, hardcoded in `.css`):
 
 | `size` | icon `width`/`height` |
-| --- | --- |
-| `sm` | `1.5rem` |
-| `md` | `1.75rem` |
-| `lg` | `2rem` |
+| ------ | --------------------- |
+| `sm`   | `1.5rem`              |
+| `md`   | `1.75rem`             |
+| `lg`   | `2rem`                |
 
 Implementation:
 
@@ -347,11 +347,11 @@ By default a component's `--sm`/`--md`/`--lg` only swaps **height** (`h-btn-md`)
 
 ### Which components currently use size-driven spacing & shape
 
-| Component | `px`/`py`/`gap`/`rounded` per size | Where (size modifier) |
-| --- | --- | --- |
-| `Button` | `gap` only (`px`/`rounded` constant) | `app/styles/components/button.css` — `.ui-btn--{size}`, `.play-btn--{size}` |
-| `Select` | trigger + popover items | `select.css` — `.ui-select--{size} .ui-select__trigger`, `.ui-select__popover--{size} .ui-select__item` |
-| `Menu` | content + items | `menu.css` — `.ui-menu__content--{size}`, `.ui-menu__content--{size} .ui-menu__item` |
+| Component | `px`/`py`/`gap`/`rounded` per size   | Where (size modifier)                                                                                   |
+| --------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `Button`  | `gap` only (`px`/`rounded` constant) | `app/styles/components/button.css` — `.ui-btn--{size}`, `.play-btn--{size}`                             |
+| `Select`  | trigger + popover items              | `select.css` — `.ui-select--{size} .ui-select__trigger`, `.ui-select__popover--{size} .ui-select__item` |
+| `Menu`    | content + items                      | `menu.css` — `.ui-menu__content--{size}`, `.ui-menu__content--{size} .ui-menu__item`                    |
 
 ### How it looks (+ example)
 
@@ -381,13 +381,13 @@ For container-like elements (popover, menu content) `gap` also varies per size:
 
 ```css
 .ui-menu__content--sm {
-  @apply min-w-[8rem] p-1   gap-0.5 rounded-sm;
+  @apply gap-0.5 min-w-[16rem] p-1 rounded-sm;
 }
 .ui-menu__content--md {
-  @apply min-w-[10rem] p-1.5 gap-1   rounded-md;
+  @apply gap-1 min-w-[24rem] p-1.5 rounded-md;
 }
 .ui-menu__content--lg {
-  @apply min-w-[12rem] p-2   gap-1.5 rounded-lg;
+  @apply gap-1.5 min-w-[32rem] p-2 rounded-lg;
 }
 ```
 
@@ -516,7 +516,7 @@ Before creating a new file, go through the list:
 
 1. **Location.** UI (`app/components/ui/`) when pure MD3, generic, without domain. Custom (`app/components/custom/`) when business logic (Nav, Slider, FileDrop). Pages (`app/components/pages/{page}/`) when specific to one route — the ONLY location for route-specific components (never inline in `route.tsx`, never in `app/routes/**`). If a component is shared between pages → UI or custom.
 2. **Naming.** kebab-case file = BEM block. UI → `ui-` prefix (`ui-btn`, `ui-text-field`). Custom → no prefix (`pad`, `nav`, `file-drop`). Pages → no `ui-`, block = `{page}-{component}` (`home-hero`, `play-btn`).
-3. **Co-located CSS.** UI/custom: `.css` next to `.tsx` (`button.tsx` + `button.css`), ALWAYS. Pages: inline Tailwind by default, `.css` only when complicated (criteria → § "Pages components (route-specific)"). Always `.css`, never another extension. UI → `@layer components`, custom → `@layer custom`, pages → `@layer custom`/`routes`, mix → both.
+3. **Co-located CSS.** UI/custom: `.css` next to `.tsx` (`button.tsx` + `button.css`), ALWAYS, registered once in `app/styles/main.css` (never imported from `.tsx`). Pages: inline Tailwind by default, `.css` only when complicated (criteria → § "Pages components (route-specific)"). Always `.css`, never another extension. UI → `@layer components`, custom → `@layer custom`, pages → `@layer custom`/`routes`, mix → both. Calibrate all dimensions for the fluid root (`1rem ≈ 6.86–8px`, NOT 16px → `styling.md`).
 4. **Ripple if interactive.** `useRipple<T>(disabled)` on every clickable component (Button, Chip interactive, Switch, Checkbox, SegmentedButton item). `surfaceRef` on `<span __ripple>`, `handlers` on root, `rippleState.pressed` → `--pressed`. Non-interactive components (TextField input, display-only Chip) skip uix-ripple.
 5. **CVA if variants.** `createVariants(block, { variants: { variant, size, ... }, defaultVariants })` when component has `variant` (color role) or `size`. Classes `--{value}`. `VariantProps<typeof x>` in props interface. If no variants (e.g. TextField has no color role `variant`, has `size` and glass `variant`) — still CVA for `size`, glass as structural variant.
 6. **`data-state` if states.** `data-state` on root for `enabled`/`disabled`/`loading`/`selected`/`checked`/`indeterminate`/`open`/`closed`/`error`/`focused`. Interactive state (hover/focus/pressed) via `__state-layer`, NOT via `data-state`. Mapping in TSX: `const uiState = isError ? "error" : disabled ? "disabled" : "enabled"`.

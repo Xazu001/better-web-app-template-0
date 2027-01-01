@@ -77,7 +77,7 @@ const DialogCloseButton = ({ onOpenChange }: { onOpenChange: (open: boolean) => 
   return (
     <button
       type="button"
-      className={cn("ui-dialog__close", rippleState.pressed && "is-pressed")}
+      className={cn("ui-dialog__close", rippleState.pressed && "ui-dialog__close--pressed")}
       aria-label="Close"
       onClick={() => onOpenChange(false)}
       {...handlers}

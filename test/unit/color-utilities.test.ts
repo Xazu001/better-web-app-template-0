@@ -192,11 +192,49 @@ describe("component geometry utilities", () => {
     expect(css).not.toMatch(/\.width-btn-md/);
   });
 
-  it("keeps the html.light override block and dark color-scheme in the compiled output", async () => {
+  it("keeps the unlayered html.light override block and dark color-scheme in the compiled output", async () => {
     const css = (await compileMain()).build(["bg-surface"]);
-    expect(css).toMatch(/html\.light \{[^}]*--color-surface: oklch\(100% 0 0deg\)/);
-    expect(css).toMatch(/html\.dark \{\s*color-scheme: dark/);
+    expect(css).toMatch(/^html\.light \{[^}]*--color-surface: oklch\(100% 0 none\)/m);
+    expect(css).toMatch(/^html\.dark \{\s*color-scheme: dark/m);
     expect(css).toContain("--color-surface: oklch(16% 0.015 264deg)");
+  });
+
+  it("emits calibrated fluid text-* utilities and suppresses uncalibrated text-xs / text-base", async () => {
+    const css = (await compileMain()).build([
+      "text-sm",
+      "text-md",
+      "text-5xl",
+      "text-0",
+      "text-xs",
+      "text-base",
+      "text-6xl"
+    ]);
+    expect(css).toMatch(/\.text-sm \{[^}]*font-size: var\(--fluid-text-sm\)/);
+    expect(css).toMatch(/\.text-md \{[^}]*font-size: var\(--fluid-text-md\)/);
+    expect(css).toMatch(/\.text-5xl \{[^}]*font-size: var\(--fluid-text-5xl\)/);
+    expect(css).toMatch(/\.text-0 \{[^}]*font-size: var\(--fluid-text-0\)/);
+    expect(css).not.toMatch(/\.text-xs\b/);
+    expect(css).not.toMatch(/\.text-base\b/);
+    expect(css).not.toMatch(/\.text-6xl\b/);
+  });
+
+  it("emits custom project breakpoints and suppresses default sm:/md:/lg:/xl: breakpoints", async () => {
+    const css = (await compileMain()).build([
+      "phone:flex",
+      "tablet:flex",
+      "desktop:flex",
+      "sm:flex",
+      "md:flex",
+      "lg:flex",
+      "xl:flex"
+    ]);
+    expect(css).toMatch(/\.phone\\:flex/);
+    expect(css).toMatch(/\.tablet\\:flex/);
+    expect(css).toMatch(/\.desktop\\:flex/);
+    expect(css).not.toMatch(/\.sm\\:flex/);
+    expect(css).not.toMatch(/\.md\\:flex/);
+    expect(css).not.toMatch(/\.lg\\:flex/);
+    expect(css).not.toMatch(/\.xl\\:flex/);
   });
 });
 

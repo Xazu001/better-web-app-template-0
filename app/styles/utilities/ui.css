@@ -10,19 +10,19 @@
   --size-btn-lg: 7.5rem;
 
   /* IconButton (square) */
-  --size-icon-btn-sm: 2.5rem;
-  --size-icon-btn-md: 3rem;
-  --size-icon-btn-lg: 3.5rem;
+  --size-icon-btn-sm: 4rem;
+  --size-icon-btn-md: 5rem;
+  --size-icon-btn-lg: 6rem;
 
   /* Fab */
-  --size-fab-sm: 2.5rem;
-  --size-fab-md: 3.5rem;
-  --size-fab-lg: 6rem;
+  --size-fab-sm: 5rem;
+  --size-fab-md: 7rem;
+  --size-fab-lg: 10rem;
 
   /* Chip */
-  --size-chip-sm: 2rem;
-  --size-chip-md: 2.25rem;
-  --size-chip-lg: 2.5rem;
+  --size-chip-sm: 3.5rem;
+  --size-chip-md: 4.25rem;
+  --size-chip-lg: 5rem;
 
   /* TextField */
   --size-text-field-sm: 4rem;
@@ -35,12 +35,12 @@
   --size-seg-btn-lg: 7.5rem;
 
   /* NavigationBar (bottom, mobile) */
-  --size-nav-bar: 5rem;
+  --size-nav-bar: 9rem;
 
   /* TopAppBar */
-  --size-top-app-bar-sm: 4rem;
-  --size-top-app-bar-md: 7rem;
-  --size-top-app-bar-lg: 9.5rem;
+  --size-top-app-bar-sm: 5.5rem;
+  --size-top-app-bar-md: 8rem;
+  --size-top-app-bar-lg: 10.5rem;
 
   /* Checkbox / Radio (square/circle, touch target) */
   --size-checkbox-sm: 2.75rem;

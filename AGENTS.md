@@ -25,6 +25,13 @@ Rules live in `.agents/rules/`. Read the index first, then only the files releva
 | `aliases.md`      | Import aliases: boundaries, examples, forbidden patterns, diagnostics                    |
 | `naming.md`       | File/directory naming: `kebab-case` everywhere, patterns, enforcement                    |
 
+## Fluid `rem` scale & CSS (CRITICAL)
+
+- **Root `1rem ≈ 6.86–8px`** (frozen at `8px` above `1920px`) — **HALF of standard 16px**. NEVER write `rem` assuming `1rem = 16px`.
+- **Prefer calibrated utilities/tokens:** `--spacing: 0.75rem` (`p-2` ≈ 11–12px, `p-4` ≈ 21–24px), `text-sm`..`text-5xl`/`text-0`, `rounded-xs`..`rounded-2xl`, `h-{comp}-*`, `max-w-unit-*`. Default Tailwind `text-xs`, `text-base`, and `sm:`..`xl:` are **disabled**.
+- **Raw `rem` in CSS = 2× standard 16px-based `rem`** (16px = `2rem`, 24px = `3rem`, 48px = `6rem`, 64px = `8rem`, 320px = `40rem`). Never set `font-size < 1.5rem`.
+- **Co-located `.css` imports:** register every `.css` once in `app/styles/main.css` — **never** `import "./foo.css"` inside a `.tsx` file. Full sizing table & cascade rules → `.agents/rules/styling.md`.
+
 ## Import Aliases
 
 | Alias | Maps to      | Scope  |
