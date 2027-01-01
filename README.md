@@ -214,8 +214,8 @@ The repo ships an agent ruleset + skills (`.agents/`) — the fastest way to add
   routes, server/services, submit forms, localization, SEO, aliases, naming.
 - Human docs: `.agents/docs/README.md` — narrative explanations of how the template works
   (request lifecycle, response/error flow, decorators, form submission flow).
-- Skills: `gen-module` (generate a route/component/service/hook following all rules),
-  `auto-test` / `auto-test-browser` (run + verify), `refr-module` (refactor to rules).
+- Skills: `auto-test-browser` (browser QA/visual/console verification) and `gen-tokens`
+  (regenerate `.agents/rules/tokens.md` from CSS).
 - Two hard conventions worth knowing first:
   - **Import aliases** — `#/` → `app`, `$/` → `server`, `@` → `shared`; server never imports `#/`.
   - **Route split** — every route is `*.tsx` (UI + re-exported loader/action) +
@@ -230,8 +230,8 @@ pnpm test        # vitest (unit)
 pnpm fmt && pnpm fmt:style   # formatting + class sorting, then re-check the diff
 ```
 
-- After route/service/DB changes: also run the `auto-test` skill (boots `pnpm dev`, watches
-  for runtime errors). After UI changes: also run `auto-test-browser`.
+- After route/service/DB changes: also boot `pnpm dev` and watch for runtime errors.
+  After UI changes: also run `auto-test-browser`.
 - `pnpm test:e2e` (Playwright) covers the smoke path end-to-end.
 
 ### All commands
@@ -359,7 +359,7 @@ app/
   lib/               useSubmitAction · toast · seo/createMeta · hooks
   styles/            theme.css palette + utilities/tokens.css + main.css @layer cascade
 shared/             constants · validators (zod) · message keys · enums · preferences
-.agents/             rules (conventions) + skills (gen-module, auto-test, …)
+.agents/             rules (conventions) + skills (auto-test-browser, gen-tokens)
 ```
 
 ## Trimming the template (per project)

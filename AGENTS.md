@@ -54,13 +54,14 @@ Skills live in `.agents/skills/<name>/SKILL.md`. Use `/skill-name` or invoke via
 
 | Skill               | Purpose                                                          |
 | ------------------- | ---------------------------------------------------------------- |
-| `gen-module`        | Generate route, component, service, hook, etc.                   |
-| `refr-module`       | Refactor file(s) to comply with rules                            |
-| `auto-test`         | Run app, check terminal for build/runtime/server errors, fix     |
 | `auto-test-browser` | Test via browser (Puppeteer), check console/visuals, fix         |
 | `gen-tokens`        | Generate design tokens docs from Tailwind v4 CSS + UI components |
-| `opt-tokens`        | Read rules once, work from memory                                |
-| `min-opt-tokens`    | Zero filler, act don't narrate                                   |
+
+## Registration checklist (new files)
+
+- New route → register in `app/routes.ts`
+- New co-located `.css` → register `@import` once in `app/styles/main.css`
+- New service → register in `server/services/index.ts` and `server/core/types.ts`
 
 ## Verification (definition of done)
 
@@ -73,7 +74,7 @@ pnpm test        # vitest (unit)
 pnpm fmt && pnpm fmt:style   # formatting + class sorting, then re-check the diff
 ```
 
-- After route/service/DB changes: also run the `auto-test` skill (boots `pnpm dev`, watches for runtime errors).
+- After route/service/DB changes: also boot `pnpm dev` and watch terminal output for build/runtime/SSR/server errors.
 - After UI changes: also run the `auto-test-browser` skill.
 - The CI workflow is archived at `.github/workflows/ci.yml.disabled` (GitHub Actions disabled) — run the same checks locally: `typecheck + lint + test + check:docs` plus `test:e2e` (Playwright, local emulated bindings).
 

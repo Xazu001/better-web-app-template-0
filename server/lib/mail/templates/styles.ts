@@ -10,7 +10,7 @@ export const vars = {
     container: "#ffffff",
     text: "#333333",
     textMuted: "#666666",
-    primary: "#90db1e",
+    primary: "#5B8CFF",
     border: "#cccccc"
   },
   fonts: {

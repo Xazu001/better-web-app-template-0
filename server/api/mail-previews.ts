@@ -27,13 +27,13 @@ app.get("/", (c) => {
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a1a; color: #e5e5e5; padding: 2rem; }
-        h1 { margin-bottom: 2rem; color: #90db1e; }
+        h1 { margin-bottom: 2rem; color: #5B8CFF; }
         .templates { display: grid; gap: 1rem; }
         .template { background: #2a2a2a; border-radius: 8px; padding: 1.5rem; border: 1px solid #404040; text-decoration: none; display: block; cursor: pointer; transition: border-color 0.2s; }
-        .template:hover { border-color: #90db1e; }
+        .template:hover { border-color: #5B8CFF; }
         .template h2 { color: #fff; margin-bottom: 0.5rem; }
         .template p { color: #a0a0a0; margin-bottom: 0.5rem; font-size: 0.875rem; }
-        .template .preview-hint { color: #90db1e; font-size: 0.75rem; opacity: 0.7; }
+        .template .preview-hint { color: #5B8CFF; font-size: 0.75rem; opacity: 0.7; }
       </style>
     </head>
     <body>
