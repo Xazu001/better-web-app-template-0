@@ -18,7 +18,7 @@
 | `perf/`     | Performance improvement                            | `perf/kv-cache-invalidation`   |
 | `style/`    | CSS/formatting/class-order changes (no logic)      | `style/focus-ring-tokens`      |
 | `docs/`     | Documentation or `.agents/rules/` changes only     | `docs/git-conventions`         |
-| `test/`     | Adding or updating unit/E2E tests                  | `test/cookie-consent-api`      |
+| `test/`     | Adding or updating unit/E2E tests                  | `test/auth-session-flow`       |
 | `chore/`    | Tooling, deps, scripts, config, maintenance        | `chore/remove-table-formatter` |
 | `hotfix/`   | Urgent fix branched from and merged back to `main` | `hotfix/jwt-expiry-check`      |
 | `revert/`   | Reverting an earlier commit or PR                  | `revert/link-color-mix`        |
@@ -67,27 +67,22 @@ Avoid vague names: `update`, `changes`, `wip`, `temp`, `test`, `fix`, `stuff`, `
 
 ### Scopes
 
-Use a concise, lowercase `kebab-case` scope matching the changed area. Common scopes for this repo:
+Use a concise, lowercase `kebab-case` scope matching the changed area:
 
 | Scope     | Area                                                                  |
 | --------- | --------------------------------------------------------------------- |
-| `ui`      | `app/components/ui/` MD3 components                                   |
+| `ui`      | `app/components/ui/` MD3 components, dialogs, cards, menus            |
 | `styles`  | `app/styles/`, CSS tokens, `@layer`, Tailwind utilities               |
 | `routes`  | `app/routes/`, `app/routes.ts`, loaders/actions                       |
-| `auth`    | Login, register, confirm, JWT sessions, passwords, banned emails      |
-| `admin`   | Admin panel routes and `server/services/admin/`                       |
+| `auth`    | Login, register, JWT sessions, passwords                              |
 | `db`      | Drizzle schema, `drizzle/`, `drizzle-prod/`, Kysely queries           |
 | `api`     | REST/JSON API routes under `app/routes/api/`                          |
 | `server`  | `server/` services, `BaseService`, decorators, responses, `worker.ts` |
 | `shared`  | `shared/` constants, enums, validators, utils                         |
-| `mail`    | React Email templates and `server/lib/mail/`                          |
-| `r2`      | R2 uploads and `R2FileUploader`                                       |
-| `queue`   | Cloudflare Queues handlers and wiring                                 |
-| `cron`    | Cloudflare Cron triggers and handlers                                 |
-| `consent` | Cookie consent banner, cookies, and API                               |
+| `r2`      | R2 uploads and storage helpers                                        |
 | `env`     | `.env.example`, `.dev.vars.example`, `scripts/lib/env-manifest.ts`    |
 | `seo`     | `createMeta`, JSON-LD, sitemap/robots                                 |
-| `i18n`    | Localization keys (`shared/locales/`) and `getMessageByKey`           |
+| `i18n`    | Localization dictionaries (`shared/locales/`) and `getMessageByKey`   |
 | `scripts` | `scripts/` automation and formatters                                  |
 | `lint`    | `.oxlintrc.json`, `.oxfmtrc.json`, `stylelint.config.js`              |
 | `deps`    | `package.json`, `pnpm-lock.yaml`, dependency upgrades                 |
@@ -97,10 +92,12 @@ Use a concise, lowercase `kebab-case` scope matching the changed area. Common sc
 | `tests`   | Vitest unit tests and Playwright E2E tests                            |
 | `ci`      | `.github/` workflows and actions                                      |
 
+For project-specific modules/features (e.g. `admin`, `mail`, `queue`, `cron`, `consent`, `learning`, `math`, `notes`, `ai`, `mcp`, `drive`, `pdf`, `profile`, `review`), use the matching lowercase `kebab-case` module name.
+
 ### Subject rules
 
 - **English**, **imperative mood** (`add`, `fix`, `remove`, `sync` — not `added`, `fixes`, `removing`).
-- **Lowercase** first letter after `: ` (preserve proper nouns and acronyms like `MD3`, `D1`, `KV`, `R2`, `JWT`, `CSS`).
+- **Lowercase** first letter after `: ` (preserve proper nouns and acronyms like `MD3`, `PDF`, `SVG`, `OAuth`, `D1`, `KV`, `R2`, `JWT`, `CSS`).
 - **No trailing period** (`.`).
 - Target **≤ 72 characters** for the entire header line.
 - State the concrete outcome, not a generic label.
@@ -180,11 +177,12 @@ fixed bug.
 - Local Cloudflare config: `wrangler.jsonc` (commit only `wrangler.example.jsonc`).
 - Generated/build/cache artifacts: `node_modules/`, `.wrangler/`, `.build/`, `build/`, `.react-router/`, `*.tsbuildinfo`, `worker-configuration.d.ts`, `db-exports/`.
 - Test artifacts: `test-results/`, `test/results/`, `test/report/`.
-- OS/private clutter: `.DS_Store`, `private/`.
+- Agent scratch output & clutter: `.agents/logs/`, `.DS_Store`, `private/`.
 
 ### Always commit together with their source changes
 
 - `drizzle/*.sql`, `drizzle/meta/*` (and `drizzle-prod/` when applicable) alongside `server/database/` schema changes. Never hand-edit already-applied migrations — generate new ones with `pnpm db:generate` / `pnpm db:generate:prod`.
+- Generated docs/sync artifacts when their source-of-truth files change (if the repo has a sync script).
 - `pnpm-lock.yaml` only when `package.json` dependencies change.
 - `.env.example` and `.dev.vars.example` regenerated via `pnpm env:examples` after editing `scripts/lib/env-manifest.ts` (never edit by hand).
 - Line endings are enforced as **LF** via `.gitattributes` (`* text=auto eol=lf`).
