@@ -24,6 +24,7 @@ Rules live in `.agents/rules/`. Read the index first, then only the files releva
 | `seo.md`          | SEO: `createMeta`, noindex, JSON-LD                                                      |
 | `aliases.md`      | Import aliases: boundaries, examples, forbidden patterns, diagnostics                    |
 | `naming.md`       | File/directory naming: `kebab-case` everywhere, patterns, enforcement                    |
+| `git.md`          | Git workflow: branches, Conventional Commits, PRs, staging, safety, verification         |
 
 ## Fluid `rem` scale & CSS (CRITICAL)
 

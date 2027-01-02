@@ -57,23 +57,26 @@ Details + OK/FORBIDDEN examples → `aliases.md`.
 | `seo.md`          | SEO: `createMeta`, noindex, JSON-LD                                                                                  |
 | `aliases.md`      | Import aliases: boundaries, examples, prohibitions, diagnostics of bad imports                                       |
 | `naming.md`       | File/directory naming: `kebab-case` everywhere, per-module patterns, enforcement                                     |
+| `git.md`          | Git workflow: branches, Conventional Commits, scopes, PRs, staging, safety, verification                             |
 
 ## Naming
 
-| What                     | Convention                                      |
-| ------------------------ | ----------------------------------------------- |
-| Files/directories        | `kebab-case` → `naming.md`                      |
-| BEM custom               | `block__elem--mod`                              |
-| BEM UI                   | `ui-*`                                          |
-| Route class block (RARE) | `{route}` BEM block                             |
-| `@utility`               | `kebab-case`                                    |
-| `@utility` style bundles | `uix-*` (`uix-link-primary`, `uix-header-hero`) |
-| MD3 component / React    | `PascalCase`                                    |
-| TS/JS symbols            | `camelCase`                                     |
-| CSS custom props         | `--kebab-case`                                  |
-| Size tokens              | `--size-{comp}-*`                               |
-| Motion tokens            | `--ease-*` / `--duration-*`                     |
-| Co-located styles        | `*.css` (`button.css`, `users.css`)             |
+| What                     | Convention                                         |
+| ------------------------ | -------------------------------------------------- |
+| Files/directories        | `kebab-case` → `naming.md`                         |
+| Git branches             | `<type>/<kebab-desc>` → `git.md`                   |
+| Git commits / PR titles  | Conventional Commits `<type>(<scope>):` → `git.md` |
+| BEM custom               | `block__elem--mod`                                 |
+| BEM UI                   | `ui-*`                                             |
+| Route class block (RARE) | `{route}` BEM block                                |
+| `@utility`               | `kebab-case`                                       |
+| `@utility` style bundles | `uix-*` (`uix-link-primary`, `uix-header-hero`)    |
+| MD3 component / React    | `PascalCase`                                       |
+| TS/JS symbols            | `camelCase`                                        |
+| CSS custom props         | `--kebab-case`                                     |
+| Size tokens              | `--size-{comp}-*`                                  |
+| Motion tokens            | `--ease-*` / `--duration-*`                        |
+| Co-located styles        | `*.css` (`button.css`, `users.css`)                |
 
 ## Exports and imports
 
