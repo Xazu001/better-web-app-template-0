@@ -84,7 +84,7 @@ pnpm fmt && pnpm fmt:style   # formatting + class sorting, then re-check the dif
 - Read each rule file **once**, extract constraints, work from memory — don't re-read the same file in a session.
 - Ask only when genuinely blocked (ambiguous intent, conflicting rules, destructive action).
 - Edits over code blocks in chat; smallest correct diff.
-- Repo `.md` docs use standard Markdown tables — the fenced `table` block format (`columns:` / `row:`) is only for formatter-processed `public/` files (as in crosspad-web) → `.agents/rules/README.md` § "Markdown tables".
+- Repo `.md` docs use standard Markdown tables — the fenced `table` block format (`columns:` / `row:`) is only for `public/` files rendered through `renderMarkdown` (as in crosspad-web) → `.agents/rules/README.md` § "Markdown tables".
 
 ## Trimming the template (per project)
 

@@ -42,8 +42,7 @@
     "typecheck": "wrangler types --config wrangler.jsonc && react-router typegen && tsc -b",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix --fix-suggestions && oxfmt --write",
-    "fmt": "oxfmt . \"!**/*.css\" && tsx scripts/lib/format-markdown-tables.ts",
-    "fmt:tables": "tsx scripts/lib/format-markdown-tables.ts",
+    "fmt": "oxfmt . \"!**/*.css\"",
     "fmt:style": "tsx node_modules/stylelint/bin/stylelint.mjs \"**/*.css\" --fix --config ./stylelint.config.js && tsx scripts/tw-order.ts",
     "check:docs": "tsx scripts/check-docs.ts",
     "postinstall": "wrangler types --config wrangler.example.jsonc"
